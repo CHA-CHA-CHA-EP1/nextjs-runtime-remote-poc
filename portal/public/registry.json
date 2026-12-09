@@ -1,1 +1,0 @@
-{ "apps": [ { "id": "reports", "title": "Reports", "entry": "http://localhost:4000/mf-manifest.json", "module": "app2/Reports" } ] }

@@ -1,4 +1,21 @@
-{ "name": "secondary", "private": true,
-  "scripts": { "build": "next build", "build:remote": "rspack build" },
-  "dependencies": { "next": "^15.5.0", "react": "^19.0.0", "react-dom": "^19.0.0" },
-  "devDependencies": { "@rspack/cli": "^1.0.0", "@rspack/core": "^1.0.0", "@module-federation/enhanced": "^2.0.0" } }
+{
+  "name": "secondary",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 4000",
+    "build": "next build",
+    "build:remote": "rspack build",
+    "serve:remote": "npx -y http-server dist/remote -p 4000 --cors -c-1"
+  },
+  "dependencies": {
+    "next": "^15.5.0",
+    "npx": "^10.2.2",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@module-federation/enhanced": "^2.0.0",
+    "@rspack/cli": "^2.3.7",
+    "@rspack/core": "^2.3.7"
+  }
+}

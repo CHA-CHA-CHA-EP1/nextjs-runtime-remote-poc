@@ -1,3 +1,6 @@
-{ "name": "portal", "private": true,
-  "scripts": { "build": "next build" },
-  "dependencies": { "next": "^15.5.0", "react": "^19.0.0", "react-dom": "^19.0.0", "@module-federation/enhanced": "^2.0.0" } }
+{
+  "name": "portal",
+  "private": true,
+  "scripts": { "dev": "next dev", "build": "next build" },
+  "dependencies": { "next": "^15.5.0", "react": "^19.0.0", "react-dom": "^19.0.0", "@module-federation/enhanced": "^2.0.0" }
+}

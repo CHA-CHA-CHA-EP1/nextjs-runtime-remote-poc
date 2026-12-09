@@ -1,0 +1,109 @@
+{
+  "version": "1.0.0",
+  "lastScanned": 1796826983786,
+  "projectRoot": "/Users/chachacha/personal/jingjo/nextjs-runtime-remote-poc",
+  "techStack": {
+    "languages": [],
+    "frameworks": [],
+    "packageManager": null,
+    "runtime": null
+  },
+  "build": {
+    "buildCommand": null,
+    "testCommand": null,
+    "lintCommand": null,
+    "devCommand": null,
+    "scripts": {}
+  },
+  "conventions": {
+    "namingStyle": null,
+    "importStyle": null,
+    "testPattern": null,
+    "fileOrganization": null
+  },
+  "structure": {
+    "isMonorepo": false,
+    "workspaces": [],
+    "mainDirectories": [],
+    "gitBranches": {
+      "defaultBranch": "main",
+      "branchingStrategy": null
+    }
+  },
+  "customNotes": [],
+  "directoryMap": {
+    "portal": {
+      "path": "portal",
+      "purpose": null,
+      "fileCount": 3,
+      "lastAccessed": 1796826983779,
+      "keyFiles": [
+        "next.config.mjs",
+        "package-lock.json",
+        "package.json"
+      ]
+    },
+    "secondary": {
+      "path": "secondary",
+      "purpose": null,
+      "fileCount": 4,
+      "lastAccessed": 1796826983779,
+      "keyFiles": [
+        "next.config.mjs",
+        "package-lock.json",
+        "package.json",
+        "rspack.config.mjs"
+      ]
+    },
+    "portal/app": {
+      "path": "portal/app",
+      "purpose": "Application code",
+      "fileCount": 2,
+      "lastAccessed": 1796826983780,
+      "keyFiles": [
+        "layout.jsx",
+        "page.jsx"
+      ]
+    },
+    "portal/components": {
+      "path": "portal/components",
+      "purpose": "UI components",
+      "fileCount": 1,
+      "lastAccessed": 1796826983780,
+      "keyFiles": [
+        "Sidebar.jsx"
+      ]
+    },
+    "portal/public": {
+      "path": "portal/public",
+      "purpose": "Public files",
+      "fileCount": 1,
+      "lastAccessed": 1796826983780,
+      "keyFiles": [
+        "registry.json"
+      ]
+    },
+    "secondary/app": {
+      "path": "secondary/app",
+      "purpose": "Application code",
+      "fileCount": 2,
+      "lastAccessed": 1796826983780,
+      "keyFiles": [
+        "layout.jsx",
+        "page.jsx"
+      ]
+    },
+    "secondary/src": {
+      "path": "secondary/src",
+      "purpose": "Source code",
+      "fileCount": 2,
+      "lastAccessed": 1796826983780,
+      "keyFiles": [
+        "exposes.jsx",
+        "Reports.jsx"
+      ]
+    }
+  },
+  "hotPaths": [],
+  "userDirectives": []
+}
