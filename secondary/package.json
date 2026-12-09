@@ -1,0 +1,4 @@
+{ "name": "secondary", "private": true,
+  "scripts": { "build": "next build", "build:remote": "rspack build" },
+  "dependencies": { "next": "^15.5.0", "react": "^19.0.0", "react-dom": "^19.0.0" },
+  "devDependencies": { "@rspack/cli": "^1.0.0", "@rspack/core": "^1.0.0", "@module-federation/enhanced": "^2.0.0" } }
