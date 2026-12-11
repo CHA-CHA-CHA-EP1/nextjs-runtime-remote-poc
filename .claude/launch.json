@@ -1,0 +1,9 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "t01-html", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "8000", "--directory", "tutorial/code/01-html"], "port": 8000 },
+    { "name": "t02-first-app", "runtimeExecutable": "/Users/chachacha/.bun/bin/bun", "runtimeArgs": ["run", "--cwd", "tutorial/code/02-first-app", "dev"], "port": 5173 },
+    { "name": "reports", "runtimeExecutable": "/Users/chachacha/.bun/bin/bun", "runtimeArgs": ["run", "--cwd", "tutorial/code/reports", "dev"], "port": 5174 },
+    { "name": "portal", "runtimeExecutable": "/Users/chachacha/.bun/bin/bun", "runtimeArgs": ["run", "--cwd", "tutorial/code/portal", "dev"], "port": 5173 }
+  ]
+}

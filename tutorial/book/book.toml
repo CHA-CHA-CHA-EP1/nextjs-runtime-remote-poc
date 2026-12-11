@@ -1,0 +1,8 @@
+[book]
+title = "เข้าใจ Module Federation ตั้งแต่ศูนย์"
+language = "th"
+src = "src"
+
+[output.html]
+default-theme = "light"
+preferred-dark-theme = "navy"

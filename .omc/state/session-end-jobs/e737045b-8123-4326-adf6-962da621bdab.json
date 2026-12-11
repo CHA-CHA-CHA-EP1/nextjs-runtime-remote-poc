@@ -1,0 +1,299 @@
+{
+  "version": 1,
+  "jobId": "64b7ec51-a318-4d60-8c8f-2dcb07a9a0dd",
+  "sessionId": "e737045b-8123-4326-adf6-962da621bdab",
+  "scopeKey": "89b343e49c7dbd06ba6688d5eb1ca92a7703e46842d574b0101d52604b40059a",
+  "revision": 11,
+  "createdAt": "2026-12-11T00:25:52.899Z",
+  "updatedAt": "2026-12-11T00:39:59.292Z",
+  "producerGraceExpiresAt": "2026-12-11T00:26:22.900Z",
+  "bestEffortDeadlineAt": "2026-12-11T00:27:15.900Z",
+  "producers": {
+    "core": {
+      "state": "no-op",
+      "intentKey": "401c65987ae2a9c7d2a7852b67cfad1b793d8dde4e0261eb3df48587e7453bc7",
+      "payloadDigest": "401c65987ae2a9c7d2a7852b67cfad1b793d8dde4e0261eb3df48587e7453bc7",
+      "sealedAt": "2026-12-11T00:39:59.292Z",
+      "sealedBy": "recovery"
+    },
+    "wiki": {
+      "state": "no-op",
+      "sealedAt": "2026-12-11T00:25:52.901Z",
+      "sealedBy": "wiki-producer"
+    }
+  },
+  "actions": {
+    "foreground-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "expired",
+      "attempts": 0,
+      "idempotencyKey": "742615efb9dc3524c0d1212fed5cfa93be5241a459bcdb968e8c2922e32131dd",
+      "payload": {
+        "transcriptPath": "/Users/chachacha/.claude/projects/-Users-chachacha-personal-jingjo-nextjs-runtime-remote-poc/e737045b-8123-4326-adf6-962da621bdab.jsonl",
+        "cwd": "/Users/chachacha/personal/jingjo/nextjs-runtime-remote-poc/tutorial",
+        "reason": "other",
+        "input": {
+          "session_id": "e737045b-8123-4326-adf6-962da621bdab",
+          "transcript_path": "/Users/chachacha/.claude/projects/-Users-chachacha-personal-jingjo-nextjs-runtime-remote-poc/e737045b-8123-4326-adf6-962da621bdab.jsonl",
+          "cwd": "/Users/chachacha/personal/jingjo/nextjs-runtime-remote-poc/tutorial",
+          "scratchpad_dir": "/private/tmp/claude-501/s/884959128747/scratchpad",
+          "prompt_id": "9b06681f-3a9b-4d4a-8028-5fb9e6321871",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {}
+      },
+      "budgetMs": 9000,
+      "lastOutcomeCode": "required-deadline-expired"
+    },
+    "wiki-capture": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "completed",
+      "attempts": 0,
+      "idempotencyKey": "a79f32b11c6893cd55206999bcf38d028aa0da9af5c556b30e3cf7c83903dd69",
+      "payload": {
+        "transcriptPath": "/Users/chachacha/.claude/projects/-Users-chachacha-personal-jingjo-nextjs-runtime-remote-poc/e737045b-8123-4326-adf6-962da621bdab.jsonl",
+        "cwd": "/Users/chachacha/personal/jingjo/nextjs-runtime-remote-poc/tutorial",
+        "reason": "other",
+        "input": {
+          "session_id": "e737045b-8123-4326-adf6-962da621bdab",
+          "transcript_path": "/Users/chachacha/.claude/projects/-Users-chachacha-personal-jingjo-nextjs-runtime-remote-poc/e737045b-8123-4326-adf6-962da621bdab.jsonl",
+          "cwd": "/Users/chachacha/personal/jingjo/nextjs-runtime-remote-poc/tutorial",
+          "scratchpad_dir": "/private/tmp/claude-501/s/884959128747/scratchpad",
+          "prompt_id": "9b06681f-3a9b-4d4a-8028-5fb9e6321871",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {}
+      },
+      "budgetMs": 9000,
+      "completedAt": "2026-12-11T00:25:52.901Z"
+    },
+    "team-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "expired",
+      "attempts": 0,
+      "idempotencyKey": "96a9195172ce61aa1eb0f8aabc43fccc13ed7f4a880f309dddbcb816948359f8",
+      "payload": {
+        "transcriptPath": "/Users/chachacha/.claude/projects/-Users-chachacha-personal-jingjo-nextjs-runtime-remote-poc/e737045b-8123-4326-adf6-962da621bdab.jsonl",
+        "cwd": "/Users/chachacha/personal/jingjo/nextjs-runtime-remote-poc/tutorial",
+        "reason": "other",
+        "input": {
+          "session_id": "e737045b-8123-4326-adf6-962da621bdab",
+          "transcript_path": "/Users/chachacha/.claude/projects/-Users-chachacha-personal-jingjo-nextjs-runtime-remote-poc/e737045b-8123-4326-adf6-962da621bdab.jsonl",
+          "cwd": "/Users/chachacha/personal/jingjo/nextjs-runtime-remote-poc/tutorial",
+          "scratchpad_dir": "/private/tmp/claude-501/s/884959128747/scratchpad",
+          "prompt_id": "9b06681f-3a9b-4d4a-8028-5fb9e6321871",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "terminalization": {
+          "reason": "foreground-cleanup-exhausted",
+          "attempts": 0,
+          "outcomeCode": "required-deadline-expired"
+        }
+      },
+      "budgetMs": 9000,
+      "lastOutcomeCode": "required-core-producer-unavailable"
+    },
+    "python-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "expired",
+      "attempts": 0,
+      "idempotencyKey": "7de6e6358f8f0467cb2c95797abeb027f4cd7345b396df7137f82b72973a12bf",
+      "payload": {
+        "transcriptPath": "/Users/chachacha/.claude/projects/-Users-chachacha-personal-jingjo-nextjs-runtime-remote-poc/e737045b-8123-4326-adf6-962da621bdab.jsonl",
+        "cwd": "/Users/chachacha/personal/jingjo/nextjs-runtime-remote-poc/tutorial",
+        "reason": "other",
+        "input": {
+          "session_id": "e737045b-8123-4326-adf6-962da621bdab",
+          "transcript_path": "/Users/chachacha/.claude/projects/-Users-chachacha-personal-jingjo-nextjs-runtime-remote-poc/e737045b-8123-4326-adf6-962da621bdab.jsonl",
+          "cwd": "/Users/chachacha/personal/jingjo/nextjs-runtime-remote-poc/tutorial",
+          "scratchpad_dir": "/private/tmp/claude-501/s/884959128747/scratchpad",
+          "prompt_id": "9b06681f-3a9b-4d4a-8028-5fb9e6321871",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "terminalization": {
+          "reason": "foreground-cleanup-exhausted",
+          "attempts": 0,
+          "outcomeCode": "required-deadline-expired"
+        }
+      },
+      "budgetMs": 9000,
+      "lastOutcomeCode": "required-core-producer-unavailable"
+    },
+    "reply-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "expired",
+      "attempts": 0,
+      "idempotencyKey": "89769bb7967c996fc80a8632149ed887534f2c12901e21251ff2ce3e96ff4a6a",
+      "payload": {
+        "transcriptPath": "/Users/chachacha/.claude/projects/-Users-chachacha-personal-jingjo-nextjs-runtime-remote-poc/e737045b-8123-4326-adf6-962da621bdab.jsonl",
+        "cwd": "/Users/chachacha/personal/jingjo/nextjs-runtime-remote-poc/tutorial",
+        "reason": "other",
+        "input": {
+          "session_id": "e737045b-8123-4326-adf6-962da621bdab",
+          "transcript_path": "/Users/chachacha/.claude/projects/-Users-chachacha-personal-jingjo-nextjs-runtime-remote-poc/e737045b-8123-4326-adf6-962da621bdab.jsonl",
+          "cwd": "/Users/chachacha/personal/jingjo/nextjs-runtime-remote-poc/tutorial",
+          "scratchpad_dir": "/private/tmp/claude-501/s/884959128747/scratchpad",
+          "prompt_id": "9b06681f-3a9b-4d4a-8028-5fb9e6321871",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "terminalization": {
+          "reason": "foreground-cleanup-exhausted",
+          "attempts": 0,
+          "outcomeCode": "required-deadline-expired"
+        }
+      },
+      "budgetMs": 9000,
+      "lastOutcomeCode": "required-core-producer-unavailable"
+    },
+    "callback": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "expired",
+      "attempts": 0,
+      "idempotencyKey": "e5789d268cbaa480b0b8abe7b5f770523fa1fee6ba37150bf8b2611e58148c15",
+      "payload": {
+        "transcriptPath": "/Users/chachacha/.claude/projects/-Users-chachacha-personal-jingjo-nextjs-runtime-remote-poc/e737045b-8123-4326-adf6-962da621bdab.jsonl",
+        "cwd": "/Users/chachacha/personal/jingjo/nextjs-runtime-remote-poc/tutorial",
+        "reason": "other",
+        "input": {
+          "session_id": "e737045b-8123-4326-adf6-962da621bdab",
+          "transcript_path": "/Users/chachacha/.claude/projects/-Users-chachacha-personal-jingjo-nextjs-runtime-remote-poc/e737045b-8123-4326-adf6-962da621bdab.jsonl",
+          "cwd": "/Users/chachacha/personal/jingjo/nextjs-runtime-remote-poc/tutorial",
+          "scratchpad_dir": "/private/tmp/claude-501/s/884959128747/scratchpad",
+          "prompt_id": "9b06681f-3a9b-4d4a-8028-5fb9e6321871",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "terminalization": {
+          "reason": "foreground-cleanup-exhausted",
+          "attempts": 0,
+          "outcomeCode": "required-deadline-expired"
+        }
+      },
+      "budgetMs": 2000,
+      "lastOutcomeCode": "best-effort-core-producer-unavailable"
+    },
+    "notification": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "expired",
+      "attempts": 0,
+      "idempotencyKey": "fc1e5672dd6d1034654e1cc1f6b35c9ef633cc88f60874aec15b00d7a2a0477e",
+      "payload": {
+        "transcriptPath": "/Users/chachacha/.claude/projects/-Users-chachacha-personal-jingjo-nextjs-runtime-remote-poc/e737045b-8123-4326-adf6-962da621bdab.jsonl",
+        "cwd": "/Users/chachacha/personal/jingjo/nextjs-runtime-remote-poc/tutorial",
+        "reason": "other",
+        "input": {
+          "session_id": "e737045b-8123-4326-adf6-962da621bdab",
+          "transcript_path": "/Users/chachacha/.claude/projects/-Users-chachacha-personal-jingjo-nextjs-runtime-remote-poc/e737045b-8123-4326-adf6-962da621bdab.jsonl",
+          "cwd": "/Users/chachacha/personal/jingjo/nextjs-runtime-remote-poc/tutorial",
+          "scratchpad_dir": "/private/tmp/claude-501/s/884959128747/scratchpad",
+          "prompt_id": "9b06681f-3a9b-4d4a-8028-5fb9e6321871",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "terminalization": {
+          "reason": "foreground-cleanup-exhausted",
+          "attempts": 0,
+          "outcomeCode": "required-deadline-expired"
+        }
+      },
+      "budgetMs": 2000,
+      "lastOutcomeCode": "best-effort-core-producer-unavailable"
+    },
+    "openclaw": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "expired",
+      "attempts": 0,
+      "idempotencyKey": "8f5d6bfe994b4eb67edf01292f3be35efbfc30c6afac1e40e09cf0e1968081a6",
+      "payload": {
+        "transcriptPath": "/Users/chachacha/.claude/projects/-Users-chachacha-personal-jingjo-nextjs-runtime-remote-poc/e737045b-8123-4326-adf6-962da621bdab.jsonl",
+        "cwd": "/Users/chachacha/personal/jingjo/nextjs-runtime-remote-poc/tutorial",
+        "reason": "other",
+        "input": {
+          "session_id": "e737045b-8123-4326-adf6-962da621bdab",
+          "transcript_path": "/Users/chachacha/.claude/projects/-Users-chachacha-personal-jingjo-nextjs-runtime-remote-poc/e737045b-8123-4326-adf6-962da621bdab.jsonl",
+          "cwd": "/Users/chachacha/personal/jingjo/nextjs-runtime-remote-poc/tutorial",
+          "scratchpad_dir": "/private/tmp/claude-501/s/884959128747/scratchpad",
+          "prompt_id": "9b06681f-3a9b-4d4a-8028-5fb9e6321871",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "terminalization": {
+          "reason": "foreground-cleanup-exhausted",
+          "attempts": 0,
+          "outcomeCode": "required-deadline-expired"
+        }
+      },
+      "budgetMs": 2000,
+      "lastOutcomeCode": "best-effort-core-producer-unavailable"
+    },
+    "spawn-next": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "expired",
+      "attempts": 0,
+      "idempotencyKey": "8679e0030c2ea5840c4802685cad00a51d1b3381bef0cd0e544aee6e03a9b062",
+      "payload": {
+        "transcriptPath": "/Users/chachacha/.claude/projects/-Users-chachacha-personal-jingjo-nextjs-runtime-remote-poc/e737045b-8123-4326-adf6-962da621bdab.jsonl",
+        "cwd": "/Users/chachacha/personal/jingjo/nextjs-runtime-remote-poc/tutorial",
+        "reason": "other",
+        "input": {
+          "session_id": "e737045b-8123-4326-adf6-962da621bdab",
+          "transcript_path": "/Users/chachacha/.claude/projects/-Users-chachacha-personal-jingjo-nextjs-runtime-remote-poc/e737045b-8123-4326-adf6-962da621bdab.jsonl",
+          "cwd": "/Users/chachacha/personal/jingjo/nextjs-runtime-remote-poc/tutorial",
+          "scratchpad_dir": "/private/tmp/claude-501/s/884959128747/scratchpad",
+          "prompt_id": "9b06681f-3a9b-4d4a-8028-5fb9e6321871",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "terminalization": {
+          "reason": "foreground-cleanup-exhausted",
+          "attempts": 0,
+          "outcomeCode": "required-deadline-expired"
+        }
+      },
+      "budgetMs": 2000,
+      "lastOutcomeCode": "best-effort-core-producer-unavailable"
+    }
+  },
+  "owner": null,
+  "phase": "complete",
+  "recoverableFailure": {
+    "reason": "actions-settled",
+    "releasedAt": "2026-12-11T00:39:59.290Z",
+    "ownerNonce": "3dbb9364-0a93-41a4-9835-bb1c969283d1"
+  },
+  "completion": {
+    "completedAt": "2026-12-11T00:39:59.292Z",
+    "terminalDigest": "4dbe96ff9363dbc622d096ad8c21fef90d9c6dbca60a2711c2c058205dc1ad3d",
+    "terminalRevision": 11
+  }
+}

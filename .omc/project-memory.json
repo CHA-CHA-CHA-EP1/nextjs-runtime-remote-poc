@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastScanned": 1796826983786,
+  "lastScanned": 1796954561703,
   "projectRoot": "/Users/chachacha/personal/jingjo/nextjs-runtime-remote-poc",
   "techStack": {
     "languages": [],
@@ -32,13 +32,24 @@
   },
   "customNotes": [],
   "directoryMap": {
+    "tutorial": {
+      "path": "tutorial",
+      "purpose": null,
+      "fileCount": 3,
+      "lastAccessed": 1796954561697,
+      "keyFiles": [
+        "module-federation-book.html",
+        "make-single-html.py"
+      ]
+    },
     "portal": {
       "path": "portal",
       "purpose": null,
-      "fileCount": 3,
-      "lastAccessed": 1796826983779,
+      "fileCount": 4,
+      "lastAccessed": 1796954561697,
       "keyFiles": [
         "next.config.mjs",
+        "bun.lock",
         "package-lock.json",
         "package.json"
       ]
@@ -46,10 +57,11 @@
     "secondary": {
       "path": "secondary",
       "purpose": null,
-      "fileCount": 4,
-      "lastAccessed": 1796826983779,
+      "fileCount": 5,
+      "lastAccessed": 1796954561697,
       "keyFiles": [
         "next.config.mjs",
+        "bun.lock",
         "package-lock.json",
         "package.json",
         "rspack.config.mjs"
@@ -59,49 +71,62 @@
       "path": "portal/app",
       "purpose": "Application code",
       "fileCount": 2,
-      "lastAccessed": 1796826983780,
+      "lastAccessed": 1796954561697,
       "keyFiles": [
         "layout.jsx",
         "page.jsx"
       ]
     },
+    "portal/out": {
+      "path": "portal/out",
+      "purpose": "Build output",
+      "fileCount": 3,
+      "lastAccessed": 1796954561698,
+      "keyFiles": [
+        "index.html",
+        "index.txt",
+        "404.html"
+      ]
+    },
+    "portal/node_modules": {
+      "path": "portal/node_modules",
+      "purpose": "Dependencies",
+      "fileCount": 0,
+      "lastAccessed": 1796954561698,
+      "keyFiles": []
+    },
     "portal/components": {
       "path": "portal/components",
       "purpose": "UI components",
       "fileCount": 1,
-      "lastAccessed": 1796826983780,
+      "lastAccessed": 1796954561698,
       "keyFiles": [
         "Sidebar.jsx"
-      ]
-    },
-    "portal/public": {
-      "path": "portal/public",
-      "purpose": "Public files",
-      "fileCount": 1,
-      "lastAccessed": 1796826983780,
-      "keyFiles": [
-        "registry.json"
       ]
     },
     "secondary/app": {
       "path": "secondary/app",
       "purpose": "Application code",
       "fileCount": 2,
-      "lastAccessed": 1796826983780,
+      "lastAccessed": 1796954561698,
       "keyFiles": [
         "layout.jsx",
         "page.jsx"
       ]
     },
-    "secondary/src": {
-      "path": "secondary/src",
-      "purpose": "Source code",
-      "fileCount": 2,
-      "lastAccessed": 1796826983780,
-      "keyFiles": [
-        "exposes.jsx",
-        "Reports.jsx"
-      ]
+    "secondary/dist": {
+      "path": "secondary/dist",
+      "purpose": "Distribution/build output",
+      "fileCount": 0,
+      "lastAccessed": 1796954561699,
+      "keyFiles": []
+    },
+    "secondary/node_modules": {
+      "path": "secondary/node_modules",
+      "purpose": "Dependencies",
+      "fileCount": 0,
+      "lastAccessed": 1796954561700,
+      "keyFiles": []
     }
   },
   "hotPaths": [],

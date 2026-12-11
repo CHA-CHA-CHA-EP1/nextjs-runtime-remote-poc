@@ -1,0 +1,299 @@
+{
+  "version": 1,
+  "jobId": "b3316961-6dd3-47c2-bec7-5ef1a45036c2",
+  "sessionId": "94c06907-dd8b-4ec5-a80c-2010a5d5d9d6",
+  "scopeKey": "89b343e49c7dbd06ba6688d5eb1ca92a7703e46842d574b0101d52604b40059a",
+  "revision": 11,
+  "createdAt": "2026-12-09T19:23:57.441Z",
+  "updatedAt": "2026-12-09T19:39:22.093Z",
+  "producerGraceExpiresAt": "2026-12-09T19:24:27.441Z",
+  "bestEffortDeadlineAt": "2026-12-09T19:25:20.441Z",
+  "producers": {
+    "core": {
+      "state": "no-op",
+      "intentKey": "b31941932aba1c4e0fb4c08bdcda4b11e8fb640a2070c276e023b1db8134291e",
+      "payloadDigest": "b31941932aba1c4e0fb4c08bdcda4b11e8fb640a2070c276e023b1db8134291e",
+      "sealedAt": "2026-12-09T19:39:22.093Z",
+      "sealedBy": "recovery"
+    },
+    "wiki": {
+      "state": "no-op",
+      "sealedAt": "2026-12-09T19:23:57.443Z",
+      "sealedBy": "wiki-producer"
+    }
+  },
+  "actions": {
+    "foreground-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "expired",
+      "attempts": 0,
+      "idempotencyKey": "dd892406d215c085150b1ad38afbd23e246fa74894f60c185a38371861803070",
+      "payload": {
+        "transcriptPath": "/Users/chachacha/.claude/projects/-Users-chachacha-personal-jingjo-nextjs-runtime-remote-poc/94c06907-dd8b-4ec5-a80c-2010a5d5d9d6.jsonl",
+        "cwd": "/Users/chachacha/personal/jingjo/nextjs-runtime-remote-poc/secondary",
+        "reason": "other",
+        "input": {
+          "session_id": "94c06907-dd8b-4ec5-a80c-2010a5d5d9d6",
+          "transcript_path": "/Users/chachacha/.claude/projects/-Users-chachacha-personal-jingjo-nextjs-runtime-remote-poc/94c06907-dd8b-4ec5-a80c-2010a5d5d9d6.jsonl",
+          "cwd": "/Users/chachacha/personal/jingjo/nextjs-runtime-remote-poc/secondary",
+          "scratchpad_dir": "/private/tmp/claude-501/s/088130592786/scratchpad",
+          "prompt_id": "1c4219f5-b148-425b-a557-3a7799676d0e",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {}
+      },
+      "budgetMs": 9000,
+      "lastOutcomeCode": "required-deadline-expired"
+    },
+    "wiki-capture": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "completed",
+      "attempts": 0,
+      "idempotencyKey": "ff988b849c2ddd1169dc0fd56d32760e21e46cd4b5f86b4d0e9df81e7bd264c7",
+      "payload": {
+        "transcriptPath": "/Users/chachacha/.claude/projects/-Users-chachacha-personal-jingjo-nextjs-runtime-remote-poc/94c06907-dd8b-4ec5-a80c-2010a5d5d9d6.jsonl",
+        "cwd": "/Users/chachacha/personal/jingjo/nextjs-runtime-remote-poc/secondary",
+        "reason": "other",
+        "input": {
+          "session_id": "94c06907-dd8b-4ec5-a80c-2010a5d5d9d6",
+          "transcript_path": "/Users/chachacha/.claude/projects/-Users-chachacha-personal-jingjo-nextjs-runtime-remote-poc/94c06907-dd8b-4ec5-a80c-2010a5d5d9d6.jsonl",
+          "cwd": "/Users/chachacha/personal/jingjo/nextjs-runtime-remote-poc/secondary",
+          "scratchpad_dir": "/private/tmp/claude-501/s/088130592786/scratchpad",
+          "prompt_id": "1c4219f5-b148-425b-a557-3a7799676d0e",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {}
+      },
+      "budgetMs": 9000,
+      "completedAt": "2026-12-09T19:23:57.443Z"
+    },
+    "team-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "expired",
+      "attempts": 0,
+      "idempotencyKey": "5aee0719701813d78696cd95b32731584a1917d6ce156e491b8afa223efea3da",
+      "payload": {
+        "transcriptPath": "/Users/chachacha/.claude/projects/-Users-chachacha-personal-jingjo-nextjs-runtime-remote-poc/94c06907-dd8b-4ec5-a80c-2010a5d5d9d6.jsonl",
+        "cwd": "/Users/chachacha/personal/jingjo/nextjs-runtime-remote-poc/secondary",
+        "reason": "other",
+        "input": {
+          "session_id": "94c06907-dd8b-4ec5-a80c-2010a5d5d9d6",
+          "transcript_path": "/Users/chachacha/.claude/projects/-Users-chachacha-personal-jingjo-nextjs-runtime-remote-poc/94c06907-dd8b-4ec5-a80c-2010a5d5d9d6.jsonl",
+          "cwd": "/Users/chachacha/personal/jingjo/nextjs-runtime-remote-poc/secondary",
+          "scratchpad_dir": "/private/tmp/claude-501/s/088130592786/scratchpad",
+          "prompt_id": "1c4219f5-b148-425b-a557-3a7799676d0e",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "terminalization": {
+          "reason": "foreground-cleanup-exhausted",
+          "attempts": 0,
+          "outcomeCode": "required-deadline-expired"
+        }
+      },
+      "budgetMs": 9000,
+      "lastOutcomeCode": "required-core-producer-unavailable"
+    },
+    "python-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "expired",
+      "attempts": 0,
+      "idempotencyKey": "6fe3c21e88cd8311575598166575d095607e175690a76fe0bde8ba4c2727ccb4",
+      "payload": {
+        "transcriptPath": "/Users/chachacha/.claude/projects/-Users-chachacha-personal-jingjo-nextjs-runtime-remote-poc/94c06907-dd8b-4ec5-a80c-2010a5d5d9d6.jsonl",
+        "cwd": "/Users/chachacha/personal/jingjo/nextjs-runtime-remote-poc/secondary",
+        "reason": "other",
+        "input": {
+          "session_id": "94c06907-dd8b-4ec5-a80c-2010a5d5d9d6",
+          "transcript_path": "/Users/chachacha/.claude/projects/-Users-chachacha-personal-jingjo-nextjs-runtime-remote-poc/94c06907-dd8b-4ec5-a80c-2010a5d5d9d6.jsonl",
+          "cwd": "/Users/chachacha/personal/jingjo/nextjs-runtime-remote-poc/secondary",
+          "scratchpad_dir": "/private/tmp/claude-501/s/088130592786/scratchpad",
+          "prompt_id": "1c4219f5-b148-425b-a557-3a7799676d0e",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "terminalization": {
+          "reason": "foreground-cleanup-exhausted",
+          "attempts": 0,
+          "outcomeCode": "required-deadline-expired"
+        }
+      },
+      "budgetMs": 9000,
+      "lastOutcomeCode": "required-core-producer-unavailable"
+    },
+    "reply-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "expired",
+      "attempts": 0,
+      "idempotencyKey": "b26df587b8d7787aa646ff99c5467a5f93eb2bdee636579a5d4273d9551ee5e3",
+      "payload": {
+        "transcriptPath": "/Users/chachacha/.claude/projects/-Users-chachacha-personal-jingjo-nextjs-runtime-remote-poc/94c06907-dd8b-4ec5-a80c-2010a5d5d9d6.jsonl",
+        "cwd": "/Users/chachacha/personal/jingjo/nextjs-runtime-remote-poc/secondary",
+        "reason": "other",
+        "input": {
+          "session_id": "94c06907-dd8b-4ec5-a80c-2010a5d5d9d6",
+          "transcript_path": "/Users/chachacha/.claude/projects/-Users-chachacha-personal-jingjo-nextjs-runtime-remote-poc/94c06907-dd8b-4ec5-a80c-2010a5d5d9d6.jsonl",
+          "cwd": "/Users/chachacha/personal/jingjo/nextjs-runtime-remote-poc/secondary",
+          "scratchpad_dir": "/private/tmp/claude-501/s/088130592786/scratchpad",
+          "prompt_id": "1c4219f5-b148-425b-a557-3a7799676d0e",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "terminalization": {
+          "reason": "foreground-cleanup-exhausted",
+          "attempts": 0,
+          "outcomeCode": "required-deadline-expired"
+        }
+      },
+      "budgetMs": 9000,
+      "lastOutcomeCode": "required-core-producer-unavailable"
+    },
+    "callback": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "expired",
+      "attempts": 0,
+      "idempotencyKey": "6e143a7b46ffab623f65c39b9ce3a05fdc227f1223de3c57814d7d83c6450822",
+      "payload": {
+        "transcriptPath": "/Users/chachacha/.claude/projects/-Users-chachacha-personal-jingjo-nextjs-runtime-remote-poc/94c06907-dd8b-4ec5-a80c-2010a5d5d9d6.jsonl",
+        "cwd": "/Users/chachacha/personal/jingjo/nextjs-runtime-remote-poc/secondary",
+        "reason": "other",
+        "input": {
+          "session_id": "94c06907-dd8b-4ec5-a80c-2010a5d5d9d6",
+          "transcript_path": "/Users/chachacha/.claude/projects/-Users-chachacha-personal-jingjo-nextjs-runtime-remote-poc/94c06907-dd8b-4ec5-a80c-2010a5d5d9d6.jsonl",
+          "cwd": "/Users/chachacha/personal/jingjo/nextjs-runtime-remote-poc/secondary",
+          "scratchpad_dir": "/private/tmp/claude-501/s/088130592786/scratchpad",
+          "prompt_id": "1c4219f5-b148-425b-a557-3a7799676d0e",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "terminalization": {
+          "reason": "foreground-cleanup-exhausted",
+          "attempts": 0,
+          "outcomeCode": "required-deadline-expired"
+        }
+      },
+      "budgetMs": 2000,
+      "lastOutcomeCode": "best-effort-core-producer-unavailable"
+    },
+    "notification": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "expired",
+      "attempts": 0,
+      "idempotencyKey": "62d3cb719839879c7155130c5f5a4b9d11bf00c24605b9ad44186487a068ef2f",
+      "payload": {
+        "transcriptPath": "/Users/chachacha/.claude/projects/-Users-chachacha-personal-jingjo-nextjs-runtime-remote-poc/94c06907-dd8b-4ec5-a80c-2010a5d5d9d6.jsonl",
+        "cwd": "/Users/chachacha/personal/jingjo/nextjs-runtime-remote-poc/secondary",
+        "reason": "other",
+        "input": {
+          "session_id": "94c06907-dd8b-4ec5-a80c-2010a5d5d9d6",
+          "transcript_path": "/Users/chachacha/.claude/projects/-Users-chachacha-personal-jingjo-nextjs-runtime-remote-poc/94c06907-dd8b-4ec5-a80c-2010a5d5d9d6.jsonl",
+          "cwd": "/Users/chachacha/personal/jingjo/nextjs-runtime-remote-poc/secondary",
+          "scratchpad_dir": "/private/tmp/claude-501/s/088130592786/scratchpad",
+          "prompt_id": "1c4219f5-b148-425b-a557-3a7799676d0e",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "terminalization": {
+          "reason": "foreground-cleanup-exhausted",
+          "attempts": 0,
+          "outcomeCode": "required-deadline-expired"
+        }
+      },
+      "budgetMs": 2000,
+      "lastOutcomeCode": "best-effort-core-producer-unavailable"
+    },
+    "openclaw": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "expired",
+      "attempts": 0,
+      "idempotencyKey": "c9820f6ddf706ac03895f531adf4fba973f0674cb989d0dfef639aa09fa570ca",
+      "payload": {
+        "transcriptPath": "/Users/chachacha/.claude/projects/-Users-chachacha-personal-jingjo-nextjs-runtime-remote-poc/94c06907-dd8b-4ec5-a80c-2010a5d5d9d6.jsonl",
+        "cwd": "/Users/chachacha/personal/jingjo/nextjs-runtime-remote-poc/secondary",
+        "reason": "other",
+        "input": {
+          "session_id": "94c06907-dd8b-4ec5-a80c-2010a5d5d9d6",
+          "transcript_path": "/Users/chachacha/.claude/projects/-Users-chachacha-personal-jingjo-nextjs-runtime-remote-poc/94c06907-dd8b-4ec5-a80c-2010a5d5d9d6.jsonl",
+          "cwd": "/Users/chachacha/personal/jingjo/nextjs-runtime-remote-poc/secondary",
+          "scratchpad_dir": "/private/tmp/claude-501/s/088130592786/scratchpad",
+          "prompt_id": "1c4219f5-b148-425b-a557-3a7799676d0e",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "terminalization": {
+          "reason": "foreground-cleanup-exhausted",
+          "attempts": 0,
+          "outcomeCode": "required-deadline-expired"
+        }
+      },
+      "budgetMs": 2000,
+      "lastOutcomeCode": "best-effort-core-producer-unavailable"
+    },
+    "spawn-next": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "expired",
+      "attempts": 0,
+      "idempotencyKey": "b004046914e18a2909ce88f75a8603441906ac2eaddf906bb903a6d7c5c679f1",
+      "payload": {
+        "transcriptPath": "/Users/chachacha/.claude/projects/-Users-chachacha-personal-jingjo-nextjs-runtime-remote-poc/94c06907-dd8b-4ec5-a80c-2010a5d5d9d6.jsonl",
+        "cwd": "/Users/chachacha/personal/jingjo/nextjs-runtime-remote-poc/secondary",
+        "reason": "other",
+        "input": {
+          "session_id": "94c06907-dd8b-4ec5-a80c-2010a5d5d9d6",
+          "transcript_path": "/Users/chachacha/.claude/projects/-Users-chachacha-personal-jingjo-nextjs-runtime-remote-poc/94c06907-dd8b-4ec5-a80c-2010a5d5d9d6.jsonl",
+          "cwd": "/Users/chachacha/personal/jingjo/nextjs-runtime-remote-poc/secondary",
+          "scratchpad_dir": "/private/tmp/claude-501/s/088130592786/scratchpad",
+          "prompt_id": "1c4219f5-b148-425b-a557-3a7799676d0e",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "terminalization": {
+          "reason": "foreground-cleanup-exhausted",
+          "attempts": 0,
+          "outcomeCode": "required-deadline-expired"
+        }
+      },
+      "budgetMs": 2000,
+      "lastOutcomeCode": "best-effort-core-producer-unavailable"
+    }
+  },
+  "owner": null,
+  "phase": "complete",
+  "recoverableFailure": {
+    "reason": "actions-settled",
+    "releasedAt": "2026-12-09T19:39:22.092Z",
+    "ownerNonce": "2bb65fd1-221b-4b5d-bbf9-ee15c3f1888e"
+  },
+  "completion": {
+    "completedAt": "2026-12-09T19:39:22.093Z",
+    "terminalDigest": "40698d1cab0a389a3b1912338688ff3cf6a19596f3e359939cc00ad0d7b23971",
+    "terminalRevision": 11
+  }
+}
