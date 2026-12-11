@@ -89,13 +89,19 @@ bun run dev
 
 ## ตอนนี้มีอะไร
 
-```text
-┌─ portal :5173 ──┐        ┌─ reports :5174 ─┐
-│ Header          │        │ Reports         │
-│ Sidebar         │   ??   │                 │
-│ ช่องกลาง          │ ◀───── │                 │
-└─────────────────┘        └─────────────────┘
-   ทีม A                       ทีม B
-```
+<svg viewBox="0 0 760 270" role="img" aria-label="portal กับ reports ยังไม่เชื่อมกัน" style="max-width:100%;height:auto;display:block;margin:16px 0;font-family:&quot;Sukhumvit Set&quot;,&quot;Noto Sans Thai&quot;,-apple-system,sans-serif;font-size:16px">
+<rect x="10" y="10" width="760" height="250" rx="16" fill="#172023" transform="scale(0.987 1)"/>
+<g fill="none" stroke="#8aa8ec" stroke-width="1.6"><rect x="24" y="28" width="330" height="214" rx="14"/><rect x="424" y="28" width="320" height="214" rx="14"/></g>
+<text x="40" y="58" font-weight="bold" fill="#8aa8ec" font-size="18">portal :5173</text>
+<text x="440" y="58" font-weight="bold" fill="#8aa8ec" font-size="18">reports :5174</text>
+<rect x="40" y="72" width="298" height="36" rx="8" fill="#1b233a" stroke="#8aa8ec"/><text x="54" y="96" fill="#8aa8ec">Header</text>
+<rect x="40" y="118" width="86" height="110" rx="8" fill="#1b233a" stroke="#8aa8ec"/><text x="54" y="146" fill="#8aa8ec">Sidebar</text>
+<rect x="138" y="118" width="200" height="110" rx="10" fill="#2f2615" stroke="#e2b45a" stroke-width="2" stroke-dasharray="7 5"/><text x="238" y="170" text-anchor="middle" fill="#e2b45a" font-weight="bold">ช่องกลาง</text><text x="238" y="194" text-anchor="middle" fill="#cfcfcf" font-size="14">ว่างอยู่</text>
+<rect x="440" y="92" width="288" height="110" rx="10" fill="#2f2615" stroke="#e2b45a" stroke-width="2"/><text x="584" y="140" text-anchor="middle" fill="#e2b45a" font-weight="bold">Reports</text><text x="584" y="166" text-anchor="middle" fill="#cfcfcf" font-size="14">หน้ารายงานของทีม B</text>
+<g fill="none" stroke="#e2b45a" stroke-width="2" stroke-dasharray="3 5"><path d="M432 147 H348"/></g>
+<path d="M348 147 L358 141 V153 Z" fill="#e2b45a"/>
+<text x="390" y="132" text-anchor="middle" fill="#e2b45a" font-weight="bold" font-size="22">?</text>
+<text x="40" y="262" fill="#8a91a5" font-size="14">ทีม A</text><text x="440" y="262" fill="#8a91a5" font-size="14">ทีม B</text>
+</svg>
 
 สองแอปไม่รู้จักกันเลย คำถามคือจะเอา `Reports` ไปใส่ในช่องกลางของ portal ยังไง

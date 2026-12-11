@@ -83,16 +83,20 @@ cd my-portal && bun run dev
 
 เปิด `http://localhost:5173` กดเมนู "รายงาน"
 
-```text
-┌──────────────────────────────────────┐
-│ My Portal                            │
-├───────────┬──────────────────────────┤
-│  หน้าแรก   │ ┌ ─ ─ (เส้นประสีส้ม) ─ ─ ┐  │
-│ [รายงาน]  │   รายงาน (มาจากแอป reports) │
-│  ตั้งค่า     │   ยอดขายวันนี้: 12,500 บาท   │
-│           │   [กดไปแล้ว 0 ครั้ง]         │
-└───────────┴──────────────────────────┘
-```
+<svg viewBox="0 0 760 262" role="img" aria-label="ผลลัพธ์: portal แสดงหน้ารายงานที่โหลดมาจากแอป reports" style="max-width:100%;height:auto;display:block;margin:16px 0;font-family:&quot;Sukhumvit Set&quot;,&quot;Noto Sans Thai&quot;,-apple-system,sans-serif;font-size:17px">
+<defs><clipPath id="c6a"><rect x="10" y="10" width="740" height="242" rx="18"/></clipPath></defs>
+<rect x="10" y="10" width="740" height="242" rx="18" fill="#172023"/>
+<g clip-path="url(#c6a)"><rect x="10" y="10" width="740" height="58" fill="#1b233a"/><rect x="10" y="68" width="180" height="184" fill="#1b233a"/></g>
+<g fill="none" stroke="#8aa8ec" stroke-width="1.6"><rect x="10" y="10" width="740" height="242" rx="18"/><path d="M10 68 H750"/><path d="M190 68 V252"/></g>
+<text x="30" y="46" font-weight="bold" fill="#8aa8ec" font-size="19">My Portal</text>
+<text x="40" y="110" fill="#8aa8ec">หน้าแรก</text>
+<rect x="26" y="132" width="148" height="38" rx="9" fill="#8aa8ec"/><text x="40" y="158" font-weight="bold" fill="#0f1730">รายงาน</text>
+<text x="40" y="206" fill="#8aa8ec">ตั้งค่า</text>
+<rect x="214" y="86" width="520" height="150" rx="14" fill="#2f2615" stroke="#e2b45a" stroke-width="2.2" stroke-dasharray="8 6"/>
+<text x="474" y="140" text-anchor="middle" font-weight="bold" fill="#e2b45a" font-size="20">รายงาน (มาจากแอป reports)</text>
+<text x="474" y="178" text-anchor="middle" fill="#cfcfcf" font-size="15">กรอบเส้นประสีส้ม = โค้ดจากอีกโปรเจกต์</text>
+<text x="474" y="206" text-anchor="middle" fill="#cfcfcf" font-size="15">อีก server (:5174) โหลดมาตอนกดเมนู</text>
+</svg>
 
 **สำเร็จ** โค้ดในกรอบส้มอยู่คนละโปรเจกต์ คนละ server
 

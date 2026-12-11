@@ -55,3 +55,5 @@ bun run dev
 - `http://localhost:5174/remoteEntry.js` เห็นโค้ด JavaScript นั่นคือสารบัญ
 
 ถ้าเปิดได้ทั้งสอง ฝั่ง remote เสร็จแล้ว **เปิดทิ้งไว้** แล้วไปบทต่อไป
+
+ตอน build (`bun run build`) ไฟล์ `remoteEntry.js` จะอยู่ที่ราก `dist/` ชื่อคงที่ ไม่มี hash ส่วนไฟล์โค้ดข้างในอยู่ใน `dist/assets/` และมี hash ตามที่อธิบายไว้ใน Part 5

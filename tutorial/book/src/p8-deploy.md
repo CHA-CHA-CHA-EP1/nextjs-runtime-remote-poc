@@ -1,5 +1,7 @@
 # ขึ้น S3
 
+> บทนี้อธิบายจากหลักการ คำสั่ง `aws s3` และตัวอย่างตั้งค่า CORS ของ bucket **ยังไม่ได้รันกับ bucket จริง** ส่วนที่ว่าไฟล์สารบัญต้องไม่ถูก cache และ browser บล็อกเมื่อไม่มี header CORS นั้นเป็นพฤติกรรมของ browser และ server ที่ตรวจได้ในเครื่อง (ดูท้ายบท)
+
 หลัง build แต่ละแอปคือไฟล์ static ล้วนๆ จึงวางบน S3 (มี CloudFront ข้างหน้า) ได้เลย ไม่ต้องมี server รัน Node
 
 ```text
@@ -81,3 +83,22 @@ aws s3 cp dist/assets s3://my-reports-bucket/assets --recursive --cache-control 
 ```bash
 aws s3 cp dist/remoteEntry.js s3://my-reports-bucket/remoteEntry.js --cache-control "no-cache"
 ```
+
+## ลองจำลองในเครื่องก่อนขึ้นจริง
+
+ไม่ต้องมี S3 ก็ตรวจพฤติกรรมสองเรื่องสำคัญได้ ใช้ server เล็กๆ ที่เตรียมไว้ใน `code/tools/static-server.mjs` ซึ่งเสิร์ฟโฟลเดอร์ `dist` ได้ และเลือกได้ว่าจะส่ง header CORS และ `no-cache` หรือไม่
+
+```bash
+cd reports && bun run build
+node ../tools/static-server.mjs dist 5174
+```
+
+คำสั่งข้างบนเสิร์ฟโดย **ไม่ส่ง CORS** เปิด portal (ที่พอร์ต 5173) แล้วดู Console จะเห็นว่า browser บล็อก ซึ่งคืออาการที่จะเจอตอนลืมตั้ง bucket จากนั้นลองเติมตัวเลือก
+
+```bash
+node ../tools/static-server.mjs dist 5174 cors http://localhost:5173 nocache
+```
+
+คราวนี้ portal โหลดได้ และไฟล์ทุกไฟล์ถูกตอบด้วย `Cache-Control: no-cache` ใน Network tab คลิกที่ไฟล์เพื่อดู Headers ตรวจได้เลย
+
+สิ่งที่การจำลองนี้ **ไม่ได้ทดสอบ** คือรูปแบบการตั้งค่าของ S3 และ CloudFront จริงๆ ต้องลองกับสภาพแวดล้อมของจริง

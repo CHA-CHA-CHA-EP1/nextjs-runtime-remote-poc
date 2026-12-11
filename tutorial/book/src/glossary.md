@@ -25,3 +25,18 @@
 | Error Boundary | component ที่รับ error จากลูก แล้วแสดงของสำรอง |
 | Mount / Unmount | วาดลงกล่อง / เก็บกวาดออกจากกล่อง |
 | CORS | กฎของ browser เรื่องการโหลดของข้ามโดเมน |
+| Origin | โปรโตคอล + โดเมน + port ของหน้าเว็บ `:5173` กับ `:5174` เป็นคนละ origin |
+| Static / Runtime | host รู้ที่อยู่ remote ตอน build / ตอนเว็บทำงาน |
+| Component sharing | remote ส่ง component ให้ React ของ host วาด |
+| Bridge | library ที่ทำ mount/unmount และช่วยเรื่อง router ให้ |
+| mf-manifest.json | ไฟล์ JSON บอกข้อมูลของ remote และชี้ไปที่ `remoteEntry.js` |
+| Waterfall | คำขอที่ต้องรอกันเป็นลำดับ (ขอสารบัญ แล้วค่อยขอโค้ด) |
+| Contract (สัญญา) | สิ่งที่สองทีมตกลงกัน เช่น ชื่อที่ expose และรูปแบบ props |
+| CSP | Content Security Policy กฎของ browser ว่าโหลด script จากที่ไหนได้ |
+| Cache | การที่ browser เก็บสำเนาไฟล์ไว้ใช้ซ้ำ ควบคุมด้วยหัว `Cache-Control` |
+| Hash (ในชื่อไฟล์) | ตัวอักษรที่คำนวณจากเนื้อหาไฟล์ เนื้อหาเปลี่ยนชื่อก็เปลี่ยน |
+| Chunk / Code splitting | ไฟล์ที่ถูกแยกออกจากไฟล์หลักตอน build เพื่อโหลดทีหลัง |
+| Lazy / Suspense | ของ React ที่โหลด component ทีหลังและแสดงของสำรองระหว่างรอ |
+| Strangler fig | วิธีย้ายระบบทีละส่วน สร้างของใหม่คู่ของเก่า แล้วย้ายผู้ใช้ไป |
+| Contract test | การทดสอบว่าสิ่งที่ฝั่งหนึ่งให้ ตรงกับที่อีกฝั่งพึ่งอยู่ |
+

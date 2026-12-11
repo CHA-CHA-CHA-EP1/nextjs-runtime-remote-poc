@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <title>My Old Portal</title>
+  </head>
+  <body>
+    <h1>My Old Portal</h1>
+    <p>หน้าเว็บเก่า เขียนด้วย HTML ธรรมดา ไม่มี React ไม่มี build</p>
+
+    <button id="open">เปิดรายงาน</button>
+    <button id="close">ปิดรายงาน</button>
+
+    <div id="slot"></div>
+
+    <script type="module">
+      const REMOTE_URL = 'http://localhost:5174/reports.js'
+      const slot = document.getElementById('slot')
+      let unmount = null
+
+      document.getElementById('open').onclick = async () => {
+        if (unmount) return
+        try {
+          const mod = await import(REMOTE_URL)
+          unmount = mod.mount(slot, {
+            title: 'จาก portal',
+            api: async (path) => ({ total: '12,500' }), // ของจริงคือ fetch ที่แนบ token
+            onError: (err) => console.error('remote แจ้งว่ามี error', err),
+          })
+        } catch (err) {
+          slot.textContent = 'ตอนนี้เปิดรายงานไม่ได้ ลองใหม่ภายหลัง'
+          console.error(err)
+        }
+      }
+
+      document.getElementById('close').onclick = () => {
+        unmount?.()
+        unmount = null
+      }
+    </script>
+  </body>
+</html>

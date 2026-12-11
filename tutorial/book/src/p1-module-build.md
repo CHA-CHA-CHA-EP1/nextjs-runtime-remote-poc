@@ -12,13 +12,22 @@ export function greet(count) {
 }
 ```
 
-`main.js`
+แล้วแก้ `main.js` จากบทที่แล้วให้ใช้มัน (เขียนทับทั้งไฟล์)
 
 ```js
 import { greet } from "./greet.js";
 
-console.log(greet(3)); // กดไปแล้ว 3 ครั้ง
+let count = 0;
+const title = document.getElementById("title");
+const button = document.getElementById("btn");
+
+button.addEventListener("click", () => {
+  count = count + 1;
+  title.textContent = greet(count);
+});
 ```
+
+หน้าตาและการทำงานเหมือนเดิมทุกอย่าง ต่างแค่ข้อความมาจากอีกไฟล์ ส่วน `index.html` ไม่ต้องแก้ เพราะ browser เห็นแค่ `main.js` แล้วค่อยตามไปขอ `greet.js` เองตามบรรทัด `import`
 
 มี export สองแบบ ซึ่งจะเจอตลอดทั้งเล่ม
 
@@ -27,7 +36,30 @@ console.log(greet(3)); // กดไปแล้ว 3 ครั้ง
 | `export function greet` | `import { greet } from "./greet.js"` | ไฟล์มีหลายอย่าง ต้องเรียกชื่อให้ตรง (มีปีกกา) |
 | `export default App` | `import App from "./App.jsx"` | ไฟล์มีของหลักอย่างเดียว (ไม่มีปีกกา) |
 
-> `import` / `export` คือหัวใจของ Module Federation ด้วย ปกติเรา import จากไฟล์ในโปรเจกต์เดียวกัน ภาคหลังเราจะ import จาก **อีกเว็บหนึ่ง**
+> `import` / `export` คือหัวใจของ Module Federation ด้วย ปกติเรา import จากไฟล์ในโปรเจกต์เดียวกัน Part ถัดไป เราจะ import จาก **อีกเว็บหนึ่ง**
+
+## import แบบ "รอได้"
+
+`import` ที่เห็นข้างบนอยู่ **บนสุดของไฟล์** browser จะโหลด `greet.js` ให้เสร็จก่อนรันโค้ดอื่นของไฟล์ ซึ่งเหมาะกับของที่ต้องใช้แน่ๆ
+
+แต่มี `import` อีกแบบที่เขียนเป็น **ฟังก์ชัน** เรียกตอนไหนก็ได้
+
+```js
+button.addEventListener("click", async () => {
+  const { greet } = await import("./greet.js");   // ขอไฟล์ตอนนี้ ไม่ใช่ตอนเปิดหน้า
+  title.textContent = greet(1);
+});
+```
+
+| | `import ... from` บนสุดของไฟล์ | `import(...)` เรียกตอนไหนก็ได้ |
+|---|---|---|
+| ขอไฟล์เมื่อ | ก่อนไฟล์นี้เริ่มรัน | บรรทัดนี้ถูกรัน |
+| ได้ผลเมื่อ | พร้อมใช้ทันที | **ต้องรอ** (ใช้ `await`) |
+| ถ้าไฟล์โหลดไม่ได้ | หน้าไม่ทำงานเลย | จับ error ตรงนั้นได้ (`try/catch`) |
+
+คำว่า "ต้องรอ" มีเหตุผล: ไฟล์ต้องวิ่งผ่านเครือข่าย ซึ่งใช้เวลาและอาจล้มเหลว จึงได้ผลลัพธ์กลับมา "ทีหลัง" (ในภาษา JavaScript เรียกสิ่งนี้ว่า Promise และ `await` คือการบอกว่า "รอตรงนี้ก่อน") ไม่ต้องรู้ลึกกว่านี้ จำแค่ว่า **`import()` ได้ของกลับมาทีหลัง และอาจพัง**
+
+> จำบรรทัดนี้ไว้ เพราะตัวเอกของเล่มหน้าตาแบบนี้ `import('reports/Reports')` ต่างกันแค่ว่าไฟล์ที่ขอมาจากเว็บอื่น
 
 ## แพ็กเกจ และ node_modules
 

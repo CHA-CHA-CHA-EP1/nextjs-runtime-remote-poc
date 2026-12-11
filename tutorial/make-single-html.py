@@ -11,7 +11,20 @@ def inline_img(m):
     data = base64.b64encode((out / m.group(1)).read_bytes()).decode()
     return f'src="data:image/png;base64,{data}"'
 
+# mdbook 0.5 ห่อรูปด้วย label/checkbox สำหรับคลิกซูม (ต้องพึ่ง CSS ของ mdbook) เหลือรูปเดียวพอ
+body = re.sub(
+    r'<label class="checkbox-label"><input[^>]*>(<img[^>]*>)<span class="img-wrapper">.*?</span></label>',
+    r"\1", body, flags=re.S)
 body = re.sub(r'src="(img/[^"]+\.png)"', inline_img, body)
+
+# แยกเป็นบท: หนึ่งบทต่อหนึ่ง <section> แสดงทีละบท (สลับด้วย hash + ปุ่มก่อนหน้า/ถัดไป)
+_chapters = [c for c in re.split(r'(?=<h1 id=")', body) if c.lstrip().startswith('<h1 id=')]
+_sections = []
+for c in _chapters:
+    h1 = re.match(r'\s*<h1 id="([^"]+)"', c).group(1)
+    c = re.sub(r'<div style="break-before: page; page-break-before: always;"></div>\s*$', '', c)
+    _sections.append(f'<section class="chapter" data-h1="{h1}" hidden>{c}</section>')
+body = "\n".join(_sections)
 
 def asset(pattern):
     return Path(glob.glob(str(out / pattern))[0]).read_text()
@@ -32,7 +45,7 @@ nav { position:fixed; top:0; bottom:0; left:0; width:290px; overflow-y:auto; pad
 nav b { display:block; margin:16px 0 4px; color:#fff; }
 nav a { display:block; padding:2px 8px; color:#a9afbf; text-decoration:none; }
 nav a:hover { color:#5eead4; }
-main { margin-left:290px; padding:24px 40px 120px; max-width:820px; }
+main { margin-left:max(290px, calc((100vw + 290px - 900px) / 2)); padding:24px 40px 120px; max-width:900px; box-sizing:border-box; }
 h1 { margin-top:72px; padding-top:24px; border-top:1px solid #333a4d; line-height:1.35; }
 main a { color:#5eead4; }
 h1 a, h2 a, h3 a { color:inherit !important; text-decoration:none; }
@@ -46,6 +59,16 @@ img { max-width:100%; background:#fff; border-radius:8px; }
 blockquote { margin:16px 0; padding:4px 16px; border-left:4px solid #5eead4; background:#1d2230; }
 details { background:#1d2230; border-radius:8px; padding:10px 16px; margin:10px 0; }
 summary { cursor:pointer; }
+[hidden] { display:none !important; }
+nav a.active { color:#5eead4; background:#1d2a30; border-left:3px solid #5eead4; padding-left:5px; }
+nav b.current { color:#5eead4; }
+.chapter > h1:first-child { margin-top:0; padding-top:0; border-top:0; }
+.crumb { font-size:13px; color:#8a91a5; margin-bottom:12px; }
+.pager { display:flex; justify-content:space-between; gap:12px; margin-top:56px; padding-top:16px; border-top:1px solid #333a4d; }
+.pager a { display:block; max-width:48%; padding:10px 14px; border:1px solid #333a4d; border-radius:8px; text-decoration:none; background:#1d2230; }
+.pager a:hover { border-color:#5eead4; }
+#next { margin-left:auto; text-align:right; }
+@media print { [hidden] { display:block !important; } nav, .pager, .crumb { display:none; } main { margin-left:0; } }
 @media (max-width:800px) { nav { position:static; width:auto; max-height:40vh; } main { margin-left:0; padding:16px; } }
 """
 
@@ -59,9 +82,54 @@ doc = f"""<!doctype html>
 </head>
 <body>
 <nav>{"".join(nav)}</nav>
-<main>{body}</main>
+<main><div class="crumb" id="crumb"></div>{body}<div class="pager"><a id="prev" href="#"></a><a id="next" href="#"></a></div></main>
 <script>{asset("highlight-*.js")}</script>
 <script>document.querySelectorAll("pre code").forEach(el => hljs.highlightBlock(el))</script>
+<script>
+(function () {{
+  var chapters = [].slice.call(document.querySelectorAll("section.chapter"));
+  var nav = document.querySelector("nav");
+  var links = [].slice.call(nav.querySelectorAll("a"));
+  var byId = {{}};
+  links.forEach(function (a) {{ byId[a.getAttribute("href").slice(1)] = a; }});
+  var crumb = document.getElementById("crumb"), prev = document.getElementById("prev"), next = document.getElementById("next");
+  var cur = -1;
+  function title(i) {{ return byId[chapters[i].dataset.h1].textContent; }}
+  function show() {{
+    var id = ""; try {{ id = decodeURIComponent(location.hash.slice(1)); }} catch (e) {{}}
+    var el = id ? document.getElementById(id) : null;
+    var sec = el ? el.closest("section.chapter") : null;
+    var i = sec ? chapters.indexOf(sec) : (cur >= 0 ? cur : 0);
+    chapters.forEach(function (s, k) {{ s.hidden = (k !== i); }});
+    cur = i;
+    links.forEach(function (a) {{ a.classList.remove("active"); }});
+    nav.querySelectorAll("b.current").forEach(function (b) {{ b.classList.remove("current"); }});
+    var a = byId[chapters[i].dataset.h1];
+    a.classList.add("active");
+    var part = a.previousElementSibling;
+    while (part && part.tagName !== "B") part = part.previousElementSibling;
+    if (part) part.classList.add("current");
+    var r = a.getBoundingClientRect(), nr = nav.getBoundingClientRect();
+    if (r.top < nr.top + 40 || r.bottom > nr.bottom - 40) nav.scrollTop += r.top - nr.top - nr.height / 2;
+    crumb.textContent = (part ? part.textContent + " · " : "") + "บทที่ " + (i + 1) + " / " + chapters.length;
+    prev.hidden = i === 0;
+    next.hidden = i === chapters.length - 1;
+    if (i > 0) {{ prev.href = "#" + chapters[i - 1].dataset.h1; prev.textContent = "← " + title(i - 1); }}
+    if (i < chapters.length - 1) {{ next.href = "#" + chapters[i + 1].dataset.h1; next.textContent = title(i + 1) + " →"; }}
+    document.title = title(i) + " · เข้าใจ Module Federation";
+    if (el && sec && el !== sec.firstElementChild) el.scrollIntoView(); else window.scrollTo(0, 0);
+  }}
+  window.addEventListener("hashchange", show);
+  document.addEventListener("keydown", function (e) {{
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    var t = e.target && e.target.tagName;
+    if (t === "INPUT" || t === "TEXTAREA") return;
+    if (e.key === "ArrowRight" && cur < chapters.length - 1) location.hash = chapters[cur + 1].dataset.h1;
+    if (e.key === "ArrowLeft" && cur > 0) location.hash = chapters[cur - 1].dataset.h1;
+  }});
+  show();
+}})();
+</script>
 </body>
 </html>
 """

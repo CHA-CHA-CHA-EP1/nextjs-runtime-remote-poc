@@ -8,7 +8,7 @@ Module Federation ทำให้ deploy แยกกันได้ แต่�
 |---|---|---|
 | ชื่อ remote และชื่อที่ expose | `reports/Reports` | portal โหลดไม่เจอ |
 | props ที่รับ | `user` | หน้าจอแสดงผิดหรือพัง |
-| เวอร์ชันหลักของ React | 19 | `Invalid hook call` หรือพฤติกรรมแปลก |
+| เวอร์ชันหลักของ React | 19 | hook พัง (`Invalid hook call`) หรือพฤติกรรมแปลก |
 
 กฎง่ายๆ: **เพิ่มได้ แต่อย่าลบหรือเปลี่ยนชื่อ** จนกว่าอีกฝั่งจะเลิกใช้แล้ว
 
@@ -26,7 +26,7 @@ Module Federation ทำให้ deploy แยกกันได้ แต่�
 
 ## ถ้า portal เดิมเป็น Next.js
 
-เล่มนี้ใช้ Vite ถ้า portal จริงเป็น Next.js ที่ export เป็น static อยู่แล้ว แนวคิดทั้งหมดเหมือนกัน แต่ใช้ปลั๊กอินของ Vite ไม่ได้ ทางที่เบาที่สุดคือใช้ `@module-federation/runtime` โหลดใน component ฝั่ง client แบบบท [โหลดแบบ Runtime](p7-runtime.md)
+เล่มนี้ใช้ Vite ถ้า portal จริงเป็น Next.js ที่ export เป็น static อยู่แล้ว แนวคิดทั้งหมดเหมือนกัน แต่ใช้ปลั๊กอินของ Vite ไม่ได้ ทางที่เบาที่สุดคือใช้ `@module-federation/runtime` โหลดใน component ฝั่ง client แบบบท [ท่า 2: Runtime remote](p7-runtime.md)
 
 ควรลองเป็นโปรเจกต์ทดลองก่อนแตะของจริง
 
